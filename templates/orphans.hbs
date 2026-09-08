@@ -1,0 +1,27 @@
+<section class="better-fogwar-orphans standard-form">
+  <p class="notes">{{localize "BETTERFOGWAR.orphans.intro" dir=dir}}</p>
+
+  {{#if hasRows}}
+  <table>
+    <thead>
+      <tr><th>Path</th><th>Reason</th></tr>
+    </thead>
+    <tbody>
+      {{#each rows}}
+      <tr><td><code>{{this.path}}</code></td><td>{{this.reason}}</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <p>{{localize "BETTERFOGWAR.orphans.none"}}</p>
+  {{/if}}
+
+  <footer class="form-footer">
+    <button type="button" data-action="purge" {{#unless hasRows}}disabled{{/unless}}>
+      <i class="fa-solid fa-broom"></i> {{localize "BETTERFOGWAR.orphans.purge"}}
+    </button>
+    <button type="button" data-action="rescan">
+      <i class="fa-solid fa-arrows-rotate"></i> {{localize "BETTERFOGWAR.orphans.rescan"}}
+    </button>
+  </footer>
+</section>
