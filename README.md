@@ -7,18 +7,21 @@
 **Better Fog of War** replaces the flat black "unexplored" area of a scene with a
 blurred, desaturated, darkened, optionally tinted copy of that scene's own
 background. Players still can't read the map through the fog, but the unexplored
-region now looks like fog rolling over terrain instead of a void.
+region now looks like misterious unknown terrain instead of a black void.
 
 The effect is **baked once** to a WebP file and wired into Foundry's per-Level
 *Fog of War → Unexplored Image* slot. There is no per-frame shader cost at the
 table &mdash; once the overlay is generated it is just a static texture.
 
-![preview](https://github.com/user-attachments/assets/placeholder)
+<img width="950" height="1079" alt="better-fog-results" src="https://github.com/user-attachments/assets/88c06805-4d13-48f7-a342-c4e4bd8f4d58" />
 
 ## Features
 
 * **Background-aware fog** &mdash; unexplored area is a processed version of the
   actual scene art, not solid black.
+
+<img width="626" alt="Captura de pantalla 2026-09-09 211810" src="https://github.com/user-attachments/assets/edf44daf-32c7-4eed-b5c9-036ea455237a" />
+  
 * **Three tunable parameters**, each with a live zoom/pan preview in the Scene
   Configuration dialog:
   * **Blur** &mdash; how strongly the art is smeared (resolution-independent).
@@ -55,38 +58,10 @@ https://github.com/mordachai/better-fogwar/releases/latest/download/module.json
 
 Enable **Better Fog of War** in **Manage Modules** for your world.
 
-Requires **Foundry VTT v14**.
-
 ## How to Use
 
-### Per scene
-
-1. Open a scene's **Configuration** (right-click the scene in the sidebar →
-   *Configure*, or the gear on the nav bar).
-2. Go to the **Ambience / Lighting** area where **Fog of War** lives. The module
-   adds a **Better Fog of War** block right under the *Unexplored Image* field.
-3. Tick **Better Fog of War** and adjust **Blur**, **Saturation** and
-   **Darkness**. The preview updates as you drag; `Ctrl`+scroll to zoom, drag to
-   pan, double-click to reset.
-4. (Optional) set the scene's **Unexplored Color** to tint the fog.
-5. Click **Apply**. The overlay is baked next to the level's background image as
-   `bfw-fog_<sceneId>_<levelId>.webp` and assigned to the level's fog image slot.
-   (If the background can't be written next to &mdash; a remote URL, or art inside
-   `modules/` / `systems/` / core folders &mdash; it falls back to
-   `worlds/<world>/better-fogwar/`.)
-
-Buttons in the panel:
-
-| Button | Action |
-| --- | --- |
-| **Apply** | Enable + save + bake. |
-| **Regenerate** | Force a re-bake with current settings (use after replacing art at the same path). |
-| **Remove** | Disable for this scene and restore your original Unexplored Image. The `bfw-fog_*` file is kept on disk. |
-
-Once enabled, you can forget about it &mdash; changing the background, sliders,
-tint or scene size triggers an automatic re-bake, overwriting the same
-`bfw-fog_*` file in place (no build-up). Setting your own custom Unexplored Image
-disables the module for that scene.
+Edit the scene, turn the Better Fog of War check box in the Visibility tab, Config the sliders and colors as you prefer. Use **Apply** to see the update in realtime while you edit.
+It will also work with Levels, if you generate the Levels after just click **Regenerate**.
 
 ### Settings
 
@@ -103,20 +78,6 @@ disables the module for that scene.
   stub: the prefixed name stays so you can spot and delete the husks from disk
   whenever you want. Normal use never needs this &mdash; re-bakes overwrite one
   file per level, in place.
-
-### Macro API
-
-```js
-const api = game.modules.get("better-fogwar").api;
-
-// Re-bake the current (or a given) scene, ignoring the up-to-date check.
-await api.regenerate();                 // canvas.scene
-await api.regenerate(someScene, { force: true });
-
-// Disable for a scene and restore the original Unexplored Image.
-await api.remove();                     // canvas.scene
-await api.remove(someScene);
-```
 
 ## License
 
